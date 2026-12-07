@@ -21,17 +21,8 @@
 <br>
 
 <div align="center">
-
-
-
   <img src="https://raw.githubusercontent.com/andrefrx14/andrefrx14/main/profile-summary-card-output/dracula/3-stats.svg?v=5" height="165" alt="stats graph" />
-
-
-
-  <img src="https://raw.githubusercontent.com/andrefrx14/andrefrx14/main/profile-summary-card-output/dracula/2-repos-per-language.svg?v=5" height="165" alt="languages graph" />
-
-
-
+  <img src="https://raw.githubusercontent.com/andrefrx14/andrefrx14/main/profile-summary-card-output/dracula/2-most-commit-language.svg?v=6" height="165" alt="languages graph" />
 </div>
 
 <br>

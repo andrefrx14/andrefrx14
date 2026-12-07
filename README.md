@@ -2,10 +2,6 @@
 
 ###
 
-<p align="center"> <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&pause=1000&color=00FF99&center=true&vCenter=true&width=435&lines=Desenvolvedor+Frontend;Apaixonado+por+Tecnologia;Focado+em+Python+e+Web!" alt="Typing SVG" /> </p>
-
-###
-
 <div data-importer="techs" align="center">
   <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" height="35" alt="javascript logo"  />
   <img width="13" />

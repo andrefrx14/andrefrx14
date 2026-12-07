@@ -33,11 +33,6 @@ jobs:
           USERNAME: ${{ github.repository_owner }}
           THEME: dracula
 
-      - name: Copiar cards para a pasta dist
-        run: |
-          sudo cp profile-summary-card-output/dracula/3-stats.svg dist/stats.svg
-          sudo cp profile-summary-card-output/dracula/1-profile-details.svg dist/profile-details.svg
-          sudo cp profile-summary-card-output/dracula/2-repos-per-language.svg dist/languages.svg
 
       - name: Enviar arquivos para a branch snake-output
         uses: crazy-max/ghaction-github-pages@v4

@@ -1,9 +1,9 @@
-name: Generate Snake Animation
+name: Generate Profile Stats and Snake
 
 on:
   schedule:
-    - cron: "0 0 * * *"  # roda todos os dias à meia-noite UTC
-  workflow_dispatch:     # permite rodar manualmente
+    - cron: "0 0 * * *"
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -25,11 +25,25 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
+      - name: Gerar cards de estatísticas e linguagens
+        uses: vn7n24fzkq/github-profile-summary-cards@release
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          USERNAME: ${{ github.repository_owner }}
+          THEME: dracula
+
+      - name: Copiar cards para a pasta dist
+        run: |
+          cp profile-summary-card-output/dracula/3-stats.svg dist/stats.svg
+          cp profile-summary-card-output/dracula/1-profile-details.svg dist/profile-details.svg
+          cp profile-summary-card-output/dracula/2-repos-per-language.svg dist/languages.svg
+
       - name: Enviar arquivos para a branch snake-output
         uses: crazy-max/ghaction-github-pages@v4
         with:
           target_branch: snake-output
           build_dir: dist
-          commit_message: Atualiza Snake Animation
+          commit_message: Atualiza Snake e Stats
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

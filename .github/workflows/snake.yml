@@ -9,15 +9,9 @@ permissions:
   contents: write
 
 jobs:
-  generate:
+  generate-snake:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout do repositório
-        uses: actions/checkout@v4
-
-      - name: Preparar pasta dist
-        run: mkdir -p dist
-
       - name: Gerar animação da cobrinha
         uses: Platane/snk@v3
         with:
@@ -28,6 +22,21 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
+      - name: Enviar cobrinha para a branch snake-output
+        uses: crazy-max/ghaction-github-pages@v4
+        with:
+          target_branch: snake-output
+          build_dir: dist
+          commit_message: Atualiza Snake
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  generate-cards:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout do repositório
+        uses: actions/checkout@v4
+
       - name: Gerar cards de estatísticas e linguagens
         uses: vn7n24fzkq/github-profile-summary-cards@release
         env:
@@ -35,17 +44,3 @@ jobs:
         with:
           USERNAME: ${{ github.repository_owner }}
           THEME: dracula
-
-      - name: Copiar cards para a pasta dist
-        run: |
-          sudo cp profile-summary-card-output/dracula/3-stats.svg dist/stats.svg
-          sudo cp profile-summary-card-output/dracula/2-repos-per-language.svg dist/languages.svg
-
-      - name: Enviar todos os SVGs para a branch snake-output
-        uses: crazy-max/ghaction-github-pages@v4
-        with:
-          target_branch: snake-output
-          build_dir: dist
-          commit_message: Atualiza Snake e Stats
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
